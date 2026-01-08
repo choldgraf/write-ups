@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Book - AI Book Detection & Recommendations</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Claude Book</h1>
+            <p class="subtitle">AI-powered book detection and recommendations</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📚</div>
+                    <h2>Upload a photo of your bookshelf</h2>
+                    <p>Drag & drop an image or click to browse</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <button class="btn btn-primary" id="browseBtn">Browse Files</button>
+                </div>
+                <div class="preview-area" id="previewArea" hidden>
+                    <img id="previewImage" alt="Preview">
+                    <button class="btn btn-secondary" id="changeBtn">Change Image</button>
+                </div>
+            </section>
+
+            <div class="actions" id="actions" hidden>
+                <button class="btn btn-primary btn-large" id="analyzeBtn">
+                    <span class="btn-icon">🔍</span>
+                    Analyze Bookshelf
+                </button>
+            </div>
+
+            <section class="results-section" id="resultsSection" hidden>
+                <div class="loading" id="loading" hidden>
+                    <div class="spinner"></div>
+                    <p>Analyzing your bookshelf...</p>
+                </div>
+
+                <div class="results" id="results" hidden>
+                    <div class="result-card">
+                        <h3>📖 Detected Books (<span id="bookCount">0</span>)</h3>
+                        <ul class="book-list" id="bookList"></ul>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>✨ Recommended for You</h3>
+                        <div class="recommendations" id="recommendations"></div>
+                    </div>
+                </div>
+
+                <div class="error" id="error" hidden>
+                    <p id="errorMessage"></p>
+                    <button class="btn btn-secondary" id="retryBtn">Try Again</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by Claude Vision API</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
